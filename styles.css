@@ -506,3 +506,8 @@ h1{
   .btn-copy{padding:12px;font-size:.95rem}
   .sheet-foot{padding-top:6px}
 }
+/* لما يبقى فيه محتوى تحت، الحرف الأخير يبهت بدل ما يتقطع في نص السطر */
+.sheet-scroll.has-more{
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),rgba(0,0,0,.12));
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),rgba(0,0,0,.12));
+}
