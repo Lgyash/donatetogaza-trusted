@@ -200,6 +200,10 @@
         '<li><span class="b">3</span><div>اكتب <strong>' + state.amount + " جنيه</strong> وكمّل التحويل.</div></li>" +
       "</ol>" +
       '<p class="sheet-note">الرقم مش بيتنسخ غير لما تدوس الزر اللي تحت. لو مش اتنسخ، دوس على الرقم اللي فوق وانسخه بإيدك.</p>' +
+      '<div class="sheet-calm">' +
+        '<p>لو ظهرتلك رسالة <bdi>Invalid Link</bdi> جوه إنستاباي، دوس <bdi>Okay</bdi> وكمّل عادي. ' +
+        'معناها إن التطبيق فتح على شاشته الرئيسية وبس، مش مشكلة في إنستاباي ولا في حسابك.</p>' +
+      '</div>' +
       '<p class="sheet-flash" hidden></p>' +
       '<div class="sheet-actions">' +
         '<a class="btn btn-copy" data-act="copy" role="button" href="' + APP_LINK + '" target="_blank" rel="noopener">' +
