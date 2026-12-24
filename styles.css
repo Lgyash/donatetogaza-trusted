@@ -401,6 +401,9 @@ h1{
 .tl-item h3{font-family:var(--display);font-size:1.2rem;font-weight:700;color:var(--olive-deep);margin-bottom:5px}
 .tl-item p{font-size:.97rem;color:var(--ink-2);line-height:1.9}
 
+.sheet-fine{
+  margin:10px 0 0;font-size:.78rem;line-height:1.8;color:var(--ink-3);
+}
 .sheet-launch{
   margin:14px 0 0;padding:13px 15px;border-radius:14px;
   background:#FAEDE4;border:1px solid rgba(178,90,58,.34);
