@@ -61,12 +61,10 @@
     if (retry && isAndroid()) retry.hidden = false;
   }
 
-  /* بنفتح إنستاباي على شاشته الرئيسية، من غير أي رقم جواه.
-     أندرويد: intent بالاسم الرسمي للحزمة. لو التطبيق مش متسطّب، المتصفح يفتح صفحته على Google Play.
-     آيفون: مفيش لينك موثّق بيفتح التطبيق، فمش بنحاول، واللي بيدوس بيلاقي صندوق بيقوله يفتحه بنفسه. */
+  /* الفتح نفسه مش من هنا: الزرار لينك حقيقي href بتاعه intent، فالمتصفح هو اللي بيفتح التطبيق
+     في نفس اللمسة، من غير أي await قبله. هنا بس بنستنى نشوف الصفحة اختفت ولا لأ. */
   var launchTimer;
-  function openInstapay() {
-    if (!isAndroid()) { showLaunchFallback(); return false; }
+  function startLaunchWatch() {
     var tookOver = false;
     function onHide() { if (document.hidden) tookOver = true; }
     document.addEventListener("visibilitychange", onHide);
@@ -76,9 +74,7 @@
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onHide);
       if (!tookOver && !document.hidden) showLaunchFallback();
-    }, 1200);
-    try { window.location.href = INTENT_URL; return true; }
-    catch (e) { showLaunchFallback(); return false; }
+    }, 1500);
   }
 
   /* ---------- copy ---------- */
@@ -124,18 +120,32 @@
     flashTimer = setTimeout(function () { el.hidden = true; }, 2600);
   }
 
-  /* زرار واحد: ينسخ الرقم في نفس اللمسة، وبعدها يفتح التطبيق. */
-  function copyAndOpen(p) {
+  /* زرار واحد: ينسخ الرقم، والفتح بيحصل من لينك الـintent نفسه في نفس اللمسة.
+     النسخ بيتعمل بشكل متزامن (execCommand) عشان يخلص قبل أي تنقّل،
+     وبعدها بنسيب المتصفح ينفّذ href بتاع اللينك زي ما هو. */
+  function copyAndOpen(e, el) {
+    var p = currentPerson();
     if (!p) return;
     var num = digits(p.number);
-    return copy(num).then(function (ok) {
-      var okMsg = "الرقم اتنسخ.";
-      var noMsg = "مقدرناش ننسخ لوحدنا، دوس على الرقم فوق وانسخه";
-      if (sheet && sheet.open) flashSheet(ok ? okMsg : noMsg);
-      else toast(ok ? "الرقم اتنسخ: \u2066" + pretty(num) + "\u2069" : noMsg);
-      if (ok) openInstapay();
-      return ok;
+    var android = isAndroid();
+    /* نسخين في نفس اللمسة: واحد متزامن (بيخلص قبل أي تنقّل) وواحد عادي في الخلفية. */
+    var okSync = legacyCopy(num);
+    var asyncOk = copy(num);
+    var okMsg = "الرقم اتنسخ.";
+    var noMsg = "مقدرناش ننسخ لوحدنا، دوس على الرقم فوق وانسخه";
+    if (sheet && sheet.open) flashSheet(okSync ? okMsg : "بننسخ الرقم...");
+    else if (okSync) toast("الرقم اتنسخ: \u2066" + pretty(num) + "\u2069");
+    asyncOk.then(function (ok) {
+      if (ok) { if (sheet && sheet.open) flashSheet(okMsg); else toast("الرقم اتنسخ: \u2066" + pretty(num) + "\u2069"); }
+      else if (!okSync) { if (sheet && sheet.open) flashSheet(noMsg); else toast(noMsg); }
     });
+    if (android) {
+      startLaunchWatch();          /* التنقّل بيعمل نفسه من href، مش بنمنعه */
+    } else {
+      if (e) e.preventDefault();   /* مفيش intent على غير أندرويد */
+      showLaunchFallback();
+    }
+    return el;
   }
 
   /* ---------- render cards ---------- */
@@ -227,9 +237,10 @@
       '<p class="sheet-note">الرقم مش بيتنسخ غير لما تدوس الزر اللي تحت. لو مش اتنسخ، دوس على الرقم اللي فوق وانسخه بإيدك.</p>' +
       '<p class="sheet-flash" hidden></p>' +
       '<div class="sheet-actions">' +
-        '<button type="button" class="btn btn-copy" data-act="open">' +
+        '<a class="btn btn-copy" data-act="open" role="button" href="' +
+          (isAndroid() ? INTENT_URL : "#") + '">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5A2.5 2.5 0 0012.5 4H6.5A2.5 2.5 0 004 6.5v6A2.5 2.5 0 006.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
-          OPEN_LABEL + "</button>" +
+          OPEN_LABEL + "</a>" +
         '<div class="sheet-launch" hidden>' +
           '<p><strong>التطبيق مش فتح لوحده.</strong> الرقم متنسخ عندك، افتح إنستاباي من عندك والصقه. مفيش فلوس بتعدّي علينا.</p>' +
           '<a class="btn btn-ghost sheet-retry" href="' + INTENT_URL + '" hidden>جرّب تفتح إنستاباي تاني</a>' +
@@ -292,7 +303,7 @@
       if (!act) return;
       var a = act.getAttribute("data-act");
       if (a === "close") closeSheet();
-      else if (a === "open") copyAndOpen(currentPerson());
+      else if (a === "open") copyAndOpen(e, act);
       else if (a === "next") advance();
     });
     sheet.addEventListener("close", function () {
