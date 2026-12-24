@@ -189,6 +189,7 @@
         "</button>" +
       "</div>" +
       walkLine +
+      '<p class="sheet-wallet">خلي بالك: انت هتبعت على <strong>' + esc(methodLabel(p.method)) + "</strong></p>" +
       '<div class="numbox">' +
         '<div class="numbox-label">الرقم اللي هتحوّل عليه</div>' +
         '<span class="num" dir="ltr">' + esc(pretty(p.number)) + "</span>" +

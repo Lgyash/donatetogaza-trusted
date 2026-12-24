@@ -230,6 +230,12 @@ h1{
 .sheet-grab{width:42px;height:4px;border-radius:99px;background:#DED2BC;margin:6px auto 14px}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
 .sheet-head h2{font-size:1.22rem;color:var(--ink);line-height:1.5}
+.sheet-wallet{
+  margin:12px 0 14px;padding:11px 15px;border-radius:14px;
+  background:#FBEFDD;border:1px solid rgba(176,104,48,.32);
+  color:#6F3B15;font-size:.94rem;line-height:1.75;
+}
+.sheet-wallet strong{font-weight:700;color:#8A3F12}
 .sheet-close{
   flex:0 0 36px;height:36px;border-radius:50%;
   display:grid;place-items:center;background:#F1EADD;color:var(--ink-2);
