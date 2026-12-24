@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إيد بإيد · ابعت مبلغ صغير لحد في غزة</title>
+<meta name="description" content="قايمة بأسماء وأرقام، اختار حد وابعتله مبلغ صغير بنفسك من إنستاباي. التحويل بيروح منك ليه مباشرة.">
+<meta name="theme-color" content="#F6F1E7">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="إيد بإيد · ابعت مبلغ صغير لحد في غزة">
+<meta property="og:description" content="اختار اسم، انسخ الرقم، وابعت المبلغ بنفسك من إنستاباي.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logo-64.png">
+<link rel="apple-touch-icon" href="assets/logo-512.png">
+<link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#list">تخطَّ إلى القايمة</a>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="orn">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="brand" role="img" aria-label="إيد بإيد">
+        <svg class="brand-mark" width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M10 54 Q10 24 32 10 Q54 24 54 54" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"/>
+          <circle cx="32" cy="41" r="4.6" fill="var(--gold)"/>
+        </svg>
+      </span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <p class="eyebrow">تحويل مباشر · من غير وسيط</p>
+    <h1>ابعت مبلغ صغير لحد في غزة، على طول.</h1>
+    <p class="lead">
+      في غزة، مفيش حاجة مضمونة: لا بيت، ولا أكل، ولا يوم بيبدأ وهو متأكد من آخره.
+      وبرغم كده، الناس هناك لسه بتقف على رجليها، وبتعين بعض، وبتكمّل.
+      الصفحة دي معمولة عشان تلاقيهم بسهولة، وتبعتلهم بنفسك، من غير وسيط.
+    </p>
+
+    <div class="trust">
+      <svg class="trust-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.6l8.2 3.1v6c0 4.4-3.3 8.3-8.2 9.7-4.9-1.4-8.2-5.3-8.2-9.7v-6L12 2.6z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8.3 12.1l2.6 2.6 4.8-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p>
+        <strong>دي لستة الموثوق فيهم.</strong> أسماء اختارها صاحب الصفحة من ناس يعرفهم وضامنهم بنفسه.
+        مش كل اللي يبعت رقمه بيتضاف، ومفيش جهة تانية بتدقق القايمة أو بتضمنها.
+        وإحنا مش بنمسك فلوس: المبلغ بيروح منك له على طول.
+      </p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="bar" id="bar">
+    <div class="wrap bar-in">
+      <div class="amounts" role="group" aria-labelledby="amountLabel">
+        <span class="amount-label" id="amountLabel">المبلغ</span>
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-amount="10">10<span>جنيه</span></button>
+          <button type="button" class="chip" data-amount="25">25<span>جنيه</span></button>
+          <button type="button" class="chip" data-amount="50">50<span>جنيه</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-walk" id="walkBtn">امشي عليهم</button>
+    </div>
+  </div>
+
+  <section class="list" id="list" aria-labelledby="listTitle">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="listTitle">اختار اسم وابعتله</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="list-foot">مفيش ترتيب ولا أولوية. اختار اللي اسمه لفت نظرك، أو دوس «امشي عليهم» وتنقّل بينهم واحد ورا التاني.</p>
+    </div>
+  </section>
+
+  <section class="teaser-sec">
+    <div class="wrap">
+      <a class="teaser" href="story.html">
+        <span class="teaser-txt">
+          <strong>اللي الناس في غزة عايشينه</strong>
+          <span>حكاية من غير أرقام: البيت، والأكل، والبرد، والمدرسة، والكرامة.</span>
+        </span>
+        <span class="teaser-go" aria-hidden="true">اقرأ</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <h2 id="howTitle">إزاي تبعت؟</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div>
+            <h3>نزّل إنستاباي وسجّل</h3>
+            <p>من المتجر الرسمي على تليفونك، والتسجيل برقمك. منه بتقدر تحوّل لمحفظة أو بنك أو كارت.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div>
+            <h3>انسخ الرقم من القايمة</h3>
+            <p>دوس على اسم الشخص، وبعدها على «انسخ الرقم وافتح إنستاباي». الرقم بيتنسخ وإنستاباي بيقوم فاتح.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div>
+            <h3>حوّل من جوه إنستاباي</h3>
+            <p>تحويل ← الصق الرقم ← اكتب المبلغ ← كمّل. التحويل بيحصل بينك وبينه، مش من خلالنا.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big">إحنا مش بنمسك فلوس.</p>
+    <p>
+      الموقع ده مش بيستلم ولا بيحوّل ولا بيخصم أي مبلغ، ومفيش أي حساب عندنا.
+      كل تحويل بيتم جوه تطبيق إنستاباي، منك للشخص مباشرة.
+    </p>
+    <p>
+      مفيش كوكيز، مفيش تتبّع، ومفيش أي طلبات بتتبعت لسيرفرات تانية.
+      الصفحة دي ملفات ثابتة بس.
+    </p>
+    <p>
+      مفيش أرقام إحصائية على الصفحة. الصور في صفحة الحكاية مصدرها ورخصتها مكتوبة تحت كل واحدة.
+      لو عايز تضيف اسم تعرفه، كلّم اللي بعتلك اللينك.
+    </p>
+    <p class="foot-mark"><span id="footName">إيد بإيد</span> · 2026</p>
+  </div>
+</footer>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="people.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
