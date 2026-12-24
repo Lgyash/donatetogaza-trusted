@@ -35,47 +35,18 @@
     return "إنستاباي · ڤودافون كاش";
   }
 
+  /* إنستاباي مسجّل إنه بيفتح مع أي لينك على ipn.eg (App Links + Universal Links)،
+     فده الطريق الوحيد الموثّق اللي بيفتح التطبيق من المتصفح:
+     https://ipn.eg/.well-known/assetlinks.json و apple-app-site-association */
+  var APP_LINK = "https://ipn.eg/";
+
+  function isMobile() {
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+  }
+
   /* التحويل كله بيتم من تطبيق إنستاباي، أيًّا كان نوع المحفظة اللي الرقم بيستقبل عليها. */
   var OPEN_LABEL = "انسخ الرقم وافتح إنستاباي";
-  var STEP_ONE = "دوس على الزر اللي تحت: الرقم بيتنسخ لوحده، وإنستاباي بيقوم فاتح.";
-
-  /* اسم حزمة تطبيق إنستاباي الرسمي، من صفحة التطبيق على Google Play:
-     https://play.google.com/store/apps/details?id=com.egyptianbanks.instapay */
-  var PKG = "com.egyptianbanks.instapay";
-  var PLAY_URL = "https://play.google.com/store/apps/details?id=" + PKG;
-
-  function isAndroid() {
-    return /Android/i.test(navigator.userAgent || "");
-  }
-
-  var INTENT_URL = "intent://#Intent;package=" + PKG +
-    ";S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end";
-
-  /* لو التطبيق مفتحش، بنطلّع صندوق واضح بدل ما الصفحة تفضل زي ما هي. */
-  function showLaunchFallback() {
-    if (!sheet) return;
-    var box = $(".sheet-launch", sheet);
-    if (!box) return;
-    box.hidden = false;
-    var retry = $(".sheet-retry", box);
-    if (retry && isAndroid()) retry.hidden = false;
-  }
-
-  /* الفتح نفسه مش من هنا: الزرار لينك حقيقي href بتاعه intent، فالمتصفح هو اللي بيفتح التطبيق
-     في نفس اللمسة، من غير أي await قبله. هنا بس بنستنى نشوف الصفحة اختفت ولا لأ. */
-  var launchTimer;
-  function startLaunchWatch() {
-    var tookOver = false;
-    function onHide() { if (document.hidden) tookOver = true; }
-    document.addEventListener("visibilitychange", onHide);
-    window.addEventListener("pagehide", onHide);
-    clearTimeout(launchTimer);
-    launchTimer = setTimeout(function () {
-      document.removeEventListener("visibilitychange", onHide);
-      window.removeEventListener("pagehide", onHide);
-      if (!tookOver && !document.hidden) showLaunchFallback();
-    }, 1500);
-  }
+  var STEP_ONE = "دوس على الزر اللي تحت: الرقم بيتنسخ، وإنستاباي بيفتح عندك.";
 
   /* ---------- copy ---------- */
   function legacyCopy(text) {
@@ -120,31 +91,25 @@
     flashTimer = setTimeout(function () { el.hidden = true; }, 2600);
   }
 
-  /* زرار واحد: ينسخ الرقم، والفتح بيحصل من لينك الـintent نفسه في نفس اللمسة.
-     النسخ بيتعمل بشكل متزامن (execCommand) عشان يخلص قبل أي تنقّل،
-     وبعدها بنسيب المتصفح ينفّذ href بتاع اللينك زي ما هو. */
-  function copyAndOpen(e, el) {
+  /* زرار واحد: بينسخ الرقم، وبعدها بيفتح لينك ipn.eg اللي نظام التشغيل بيحوّله لتطبيق إنستاباي.
+     النسخ بيحصل متزامن قبل التنقّل، والتنقّل نفسه من href بتاع اللينك مش من كود. */
+  function copyNumber(e, el) {
     var p = currentPerson();
     if (!p) return;
     var num = digits(p.number);
-    var android = isAndroid();
-    /* نسخين في نفس اللمسة: واحد متزامن (بيخلص قبل أي تنقّل) وواحد عادي في الخلفية. */
+    /* على الكمبيوتر مفيش تطبيق يفتح، فبنمنع التنقّل وبنكتفي بالنسخ. */
+    if (e && !isMobile()) e.preventDefault();
+    /* نسخين في نفس اللمسة: واحد متزامن وواحد عادي في الخلفية. */
     var okSync = legacyCopy(num);
     var asyncOk = copy(num);
-    var okMsg = "الرقم اتنسخ.";
-    var noMsg = "مقدرناش ننسخ لوحدنا، دوس على الرقم فوق وانسخه";
+    var okMsg = "الرقم اتنسخ. افتح إنستاباي عندك والصقه.";
+    var noMsg = "مقدرناش ننسخ لوحدنا، دوس على الرقم فوق وانسخه بإيدك";
     if (sheet && sheet.open) flashSheet(okSync ? okMsg : "بننسخ الرقم...");
     else if (okSync) toast("الرقم اتنسخ: \u2066" + pretty(num) + "\u2069");
     asyncOk.then(function (ok) {
       if (ok) { if (sheet && sheet.open) flashSheet(okMsg); else toast("الرقم اتنسخ: \u2066" + pretty(num) + "\u2069"); }
       else if (!okSync) { if (sheet && sheet.open) flashSheet(noMsg); else toast(noMsg); }
     });
-    if (android) {
-      startLaunchWatch();          /* التنقّل بيعمل نفسه من href، مش بنمنعه */
-    } else {
-      if (e) e.preventDefault();   /* مفيش intent على غير أندرويد */
-      showLaunchFallback();
-    }
     return el;
   }
 
@@ -237,15 +202,10 @@
       '<p class="sheet-note">الرقم مش بيتنسخ غير لما تدوس الزر اللي تحت. لو مش اتنسخ، دوس على الرقم اللي فوق وانسخه بإيدك.</p>' +
       '<p class="sheet-flash" hidden></p>' +
       '<div class="sheet-actions">' +
-        '<a class="btn btn-copy" data-act="open" role="button" href="' +
-          (isAndroid() ? INTENT_URL : "#") + '">' +
+        '<a class="btn btn-copy" data-act="copy" role="button" href="' + APP_LINK + '" target="_blank" rel="noopener">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5A2.5 2.5 0 0012.5 4H6.5A2.5 2.5 0 004 6.5v6A2.5 2.5 0 006.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
           OPEN_LABEL + "</a>" +
-        '<div class="sheet-launch" hidden>' +
-          '<p><strong>التطبيق مش فتح لوحده.</strong> الرقم متنسخ عندك، افتح إنستاباي من عندك والصقه. مفيش فلوس بتعدّي علينا.</p>' +
-          '<a class="btn btn-ghost sheet-retry" href="' + INTENT_URL + '" hidden>جرّب تفتح إنستاباي تاني</a>' +
-        '</div>' +
-        '<p class="sheet-fine">بتفتح من واتساب أو انستجرام؟ افتح اللينك في كروم أو سفاري عشان إنستاباي يفتح.</p>' +
+        '<p class="sheet-fine">الزرار بينسخ الرقم وبيفتح إنستاباي عندك. لو التطبيق مش متسطّب، الرقم هيفضل متنسخ، نزّله والصقه. مفيش فلوس بتعدّي علينا.</p>' +
         nextBtn +
       "</div>" +
     "</div>";
@@ -303,7 +263,7 @@
       if (!act) return;
       var a = act.getAttribute("data-act");
       if (a === "close") closeSheet();
-      else if (a === "open") copyAndOpen(e, act);
+      else if (a === "copy") copyNumber(e, act);
       else if (a === "next") advance();
     });
     sheet.addEventListener("close", function () {
