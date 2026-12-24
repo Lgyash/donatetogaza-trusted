@@ -188,6 +188,7 @@
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
         "</button>" +
       "</div>" +
+      '<div class="sheet-scroll">' +
       walkLine +
       '<p class="sheet-wallet">خلي بالك: انت هتبعت على <strong>' + esc(methodLabel(p.method)) + "</strong></p>" +
       '<div class="numbox">' +
@@ -205,6 +206,8 @@
         '<p>لو ظهرتلك رسالة <bdi>Invalid Link</bdi> جوه إنستاباي، دوس <bdi>Okay</bdi> وكمّل عادي. ' +
         'معناها إن التطبيق فتح على شاشته الرئيسية وبس، مش مشكلة في إنستاباي ولا في حسابك.</p>' +
       '</div>' +
+      '</div>' +
+      '<div class="sheet-foot">' +
       '<p class="sheet-flash" hidden></p>' +
       '<div class="sheet-actions">' +
         '<a class="btn btn-copy" data-act="copy" role="button" href="' + APP_LINK + '" target="_blank" rel="noopener">' +
@@ -213,10 +216,20 @@
         '<p class="sheet-fine">الزرار بينسخ الرقم وبيفتح إنستاباي عندك. لو التطبيق مش متسطّب، الرقم هيفضل متنسخ، نزّله والصقه. مفيش فلوس بتعدّي علينا.</p>' +
         nextBtn +
       "</div>" +
+      "</div>" +
     "</div>";
   }
 
   function currentPerson() { return PEOPLE[state.index] || null; }
+
+  /* ظل خفيف تحت منطقة المحتوى بس لما يبقى فيه كلام لسه تحت محتاج سكرول */
+  function paintScrollHint() {
+    var sc = sheet ? $(".sheet-scroll", sheet) : null;
+    if (!sc) return;
+    var more = sc.scrollHeight - sc.scrollTop - sc.clientHeight > 2;
+    if (more) sc.classList.add("has-more");
+    else sc.classList.remove("has-more");
+  }
 
   function renderSheet() {
     var p = currentPerson();
@@ -224,6 +237,8 @@
     sheet.innerHTML = sheetMarkup(p, { walk: state.walk, index: state.index });
     clearTimeout(flashTimer);
     sheet.setAttribute("aria-label", "طريقة الإرسال لـ " + p.name);
+    paintScrollHint();
+    requestAnimationFrame(paintScrollHint);
   }
 
   function openSheet(i, walk) {
@@ -257,8 +272,9 @@
     }
     state.index += 1;
     renderSheet();
-    var panel = $(".sheet-panel", sheet);
-    if (panel) panel.scrollTop = 0;
+    var sc = $(".sheet-scroll", sheet);
+    if (sc) sc.scrollTop = 0;
+    paintScrollHint();
   }
 
   if (sheet) {
@@ -271,6 +287,8 @@
       else if (a === "copy") copyNumber(e, act);
       else if (a === "next") advance();
     });
+    sheet.addEventListener("scroll", paintScrollHint, true);
+    window.addEventListener("resize", paintScrollHint);
     sheet.addEventListener("close", function () {
       document.documentElement.style.overflow = "";
       state.walk = false;
