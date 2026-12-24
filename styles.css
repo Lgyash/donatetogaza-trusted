@@ -242,9 +242,10 @@ h1{
   background:#FBEFDD;border:1px solid rgba(176,104,48,.32);
   color:#6F3B15;font-size:.94rem;line-height:1.75;
 }
+.sheet-wallet .wallet-prep{color:inherit;font-weight:400}
 .sheet-wallet strong{
   font-weight:700;color:#2C6B44;font-size:1.06em;
-  text-shadow:0 0 12px rgba(44,107,68,.45),0 0 22px rgba(44,107,68,.22);
+  text-shadow:0 0 9px rgba(44,107,68,.4),0 0 18px rgba(44,107,68,.18);
 }
 .sheet-close{
   flex:0 0 36px;height:36px;border-radius:50%;
