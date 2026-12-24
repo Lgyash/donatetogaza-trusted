@@ -488,3 +488,21 @@ h1{
 }
 /* ظل تحت المحتوى بس لما يبقى فيه حاجة تحت محتاجة سكرول */
 .sheet-scroll.has-more + .sheet-foot{box-shadow:0 -12px 18px -14px rgba(43,66,49,.34)}
+
+/* شاشات قصيرة: نفس المحتوى بمسافات أضيق عشان التنويه والرقم والخطوات يبانوا من غير سحب */
+@media (max-width:719px) and (max-height:700px){
+  .sheet-panel{padding:4px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sheet-grab{margin:0 auto 5px}
+  .sheet-wallet{margin:6px 0 8px;padding:7px 12px;font-size:.9rem;line-height:1.65}
+  .numbox{padding:9px;margin-bottom:8px}
+  .numbox .num{font-size:1.35rem}
+  .numbox .amount{margin-top:5px;font-size:.8rem}
+  .sheet-steps{margin:0 0 8px}
+  .sheet-steps li{padding:2px 0;font-size:.9rem;line-height:1.62}
+  .sheet-note{margin-bottom:8px;padding:7px 10px;font-size:.78rem;line-height:1.65}
+  .sheet-calm{margin-top:8px;padding:9px 12px}
+  .sheet-calm p{font-size:.84rem;line-height:1.72}
+  .sheet-fine{margin:6px 0 0;font-size:.78rem}
+  .btn-copy{padding:12px;font-size:.95rem}
+  .sheet-foot{padding-top:6px}
+}

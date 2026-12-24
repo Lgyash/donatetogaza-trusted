@@ -206,6 +206,7 @@
         '<p>لو ظهرتلك رسالة <bdi>Invalid Link</bdi> جوه إنستاباي، دوس <bdi>Okay</bdi> وكمّل عادي. ' +
         'معناها إن التطبيق فتح على شاشته الرئيسية وبس، مش مشكلة في إنستاباي ولا في حسابك.</p>' +
       '</div>' +
+      '<p class="sheet-fine">الزرار بينسخ الرقم وبيفتح إنستاباي عندك. لو التطبيق مش متسطّب، الرقم هيفضل متنسخ، نزّله والصقه. مفيش فلوس بتعدّي علينا.</p>' +
       '</div>' +
       '<div class="sheet-foot">' +
       '<p class="sheet-flash" hidden></p>' +
@@ -213,7 +214,6 @@
         '<a class="btn btn-copy" data-act="copy" role="button" href="' + APP_LINK + '" target="_blank" rel="noopener">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5A2.5 2.5 0 0012.5 4H6.5A2.5 2.5 0 004 6.5v6A2.5 2.5 0 006.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
           OPEN_LABEL + "</a>" +
-        '<p class="sheet-fine">الزرار بينسخ الرقم وبيفتح إنستاباي عندك. لو التطبيق مش متسطّب، الرقم هيفضل متنسخ، نزّله والصقه. مفيش فلوس بتعدّي علينا.</p>' +
         nextBtn +
       "</div>" +
       "</div>" +
