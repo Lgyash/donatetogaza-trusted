@@ -31,12 +31,8 @@
 
   function methodLabel(m) {
     if (m === "instapay") return "إنستاباي";
-    if (m === "vodafone") return "ڤودافون كاش";
-    return "إنستاباي · ڤودافون كاش";
-  }
-  /* في تنويه الشيت بس: «فودافون» بالفاء زي ما علي كتبها */
-  function noticeLabel(m) {
-    return methodLabel(m).replace(/\u06A4/g, "\u0641");
+    if (m === "vodafone") return "فودافون كاش";
+    return "إنستاباي · فودافون كاش";
   }
 
   /* إنستاباي مسجّل إنه بيفتح مع أي لينك على ipn.eg (App Links + Universal Links)،
@@ -194,7 +190,7 @@
       "</div>" +
       '<div class="sheet-scroll">' +
       walkLine +
-      '<p class="sheet-wallet">خلي بالك: ده تحويل <span class="wallet-prep">ل‍</span><strong>‍' + esc(noticeLabel(p.method)) + "</strong></p>" +
+      '<p class="sheet-wallet">خلي بالك: ده تحويل <span class="wallet-prep">ل‍</span><strong>‍' + esc(methodLabel(p.method)) + "</strong></p>" +
       '<div class="numbox">' +
         '<div class="numbox-label">الرقم اللي هتحوّل عليه</div>' +
         '<span class="num" dir="ltr">' + esc(pretty(p.number)) + "</span>" +
