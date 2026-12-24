@@ -401,6 +401,12 @@ h1{
 .tl-item h3{font-family:var(--display);font-size:1.2rem;font-weight:700;color:var(--olive-deep);margin-bottom:5px}
 .tl-item p{font-size:.97rem;color:var(--ink-2);line-height:1.9}
 
+.sheet-launch{
+  margin:14px 0 0;padding:13px 15px;border-radius:14px;
+  background:#FAEDE4;border:1px solid rgba(178,90,58,.34);
+}
+.sheet-launch p{margin:0;font-size:.9rem;line-height:1.85;color:var(--ink)}
+.sheet-launch .sheet-retry{margin-top:11px;width:100%}
 .gal{display:grid;gap:16px;grid-template-columns:1fr;align-items:start}
 .gal-item{
   margin:0;background:var(--paper-2);border:1px solid var(--line);

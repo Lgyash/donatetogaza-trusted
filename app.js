@@ -48,14 +48,37 @@
     return /Android/i.test(navigator.userAgent || "");
   }
 
+  var INTENT_URL = "intent://#Intent;package=" + PKG +
+    ";S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end";
+
+  /* لو التطبيق مفتحش، بنطلّع صندوق واضح بدل ما الصفحة تفضل زي ما هي. */
+  function showLaunchFallback() {
+    if (!sheet) return;
+    var box = $(".sheet-launch", sheet);
+    if (!box) return;
+    box.hidden = false;
+    var retry = $(".sheet-retry", box);
+    if (retry && isAndroid()) retry.hidden = false;
+  }
+
   /* بنفتح إنستاباي على شاشته الرئيسية، من غير أي رقم جواه.
      أندرويد: intent بالاسم الرسمي للحزمة. لو التطبيق مش متسطّب، المتصفح يفتح صفحته على Google Play.
-     آيفون: مفيش لينك موثّق بيفتح التطبيق، فمش بنحاول، واللي بيدوس بيلاقي سطر بيقوله يفتحه بنفسه. */
+     آيفون: مفيش لينك موثّق بيفتح التطبيق، فمش بنحاول، واللي بيدوس بيلاقي صندوق بيقوله يفتحه بنفسه. */
+  var launchTimer;
   function openInstapay() {
-    if (!isAndroid()) return false;
-    var intent = "intent://#Intent;package=" + PKG +
-      ";S.browser_fallback_url=" + encodeURIComponent(PLAY_URL) + ";end";
-    try { window.location.href = intent; return true; } catch (e) { return false; }
+    if (!isAndroid()) { showLaunchFallback(); return false; }
+    var tookOver = false;
+    function onHide() { if (document.hidden) tookOver = true; }
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+    clearTimeout(launchTimer);
+    launchTimer = setTimeout(function () {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+      if (!tookOver && !document.hidden) showLaunchFallback();
+    }, 1200);
+    try { window.location.href = INTENT_URL; return true; }
+    catch (e) { showLaunchFallback(); return false; }
   }
 
   /* ---------- copy ---------- */
@@ -105,11 +128,8 @@
   function copyAndOpen(p) {
     if (!p) return;
     var num = digits(p.number);
-    var canOpen = isAndroid();
     return copy(num).then(function (ok) {
-      var okMsg = canOpen
-        ? "الرقم اتنسخ. بنفتح إنستاباي..."
-        : "الرقم اتنسخ. افتح إنستاباي من عندك والصقه.";
+      var okMsg = "الرقم اتنسخ.";
       var noMsg = "مقدرناش ننسخ لوحدنا، دوس على الرقم فوق وانسخه";
       if (sheet && sheet.open) flashSheet(ok ? okMsg : noMsg);
       else toast(ok ? "الرقم اتنسخ: \u2066" + pretty(num) + "\u2069" : noMsg);
@@ -210,7 +230,10 @@
         '<button type="button" class="btn btn-copy" data-act="open">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5A2.5 2.5 0 0012.5 4H6.5A2.5 2.5 0 004 6.5v6A2.5 2.5 0 006.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
           OPEN_LABEL + "</button>" +
-        '<p class="sheet-hint">الزر بينسخ الرقم، وبعدها بيحاول يفتح إنستاباي. لو مش فتح (كمبيوتر، أو آيفون، أو متصفح مش بيفتح التطبيقات)، افتح إنستاباي عندك والصق الرقم. مفيش فلوس بتعدّي علينا.</p>' +
+        '<div class="sheet-launch" hidden>' +
+          '<p><strong>التطبيق مش فتح لوحده.</strong> الرقم متنسخ عندك، افتح إنستاباي من عندك والصقه. مفيش فلوس بتعدّي علينا.</p>' +
+          '<a class="btn btn-ghost sheet-retry" href="' + INTENT_URL + '" hidden>جرّب تفتح إنستاباي تاني</a>' +
+        '</div>' +
         nextBtn +
       "</div>" +
     "</div>";
